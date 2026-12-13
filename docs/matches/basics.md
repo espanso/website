@@ -19,6 +19,8 @@ For example, we can define a match that will expand every occurrence of `hello` 
 
 These kind of expansions are simple text replacements and can be considered *static*. [Quote-marks](../quotes) are not necessary for `trigger` or `replace` in simple cases, but some people prefer to use them for consistency.
 
+Note that to avoid infinite loops, the output of a trigger will not set off another expansion. Espanso only responds to typed characters, and those injected by some third-party utilities.
+
 ### Multi-line expansions
 
 To replace the original text with a multi-line expansion, we can either use the `\n` line terminator character, such as:
