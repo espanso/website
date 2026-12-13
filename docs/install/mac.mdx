@@ -30,8 +30,7 @@ If the process succeeds, you'll find an Espanso app inside your `/Applications` 
 
 :::info Users coming from version 0.7.3
 
-If you're coming from an older version of Espanso installed via Homebrew, you may need to remove the
-previous Homebrew tap first with the following command:
+If you're coming from an older version of Espanso installed via Homebrew, you may need to remove the previous Homebrew tap first with the following command:
 
 ```
 brew untap federico-terzi/espanso
@@ -42,5 +41,20 @@ or
 ```
 brew untap espanso/espanso
 ```
+
+:::
+
+:::caution Espanso updates
+
+After an upgrade (particularly from pre-v2.4.1 to v2.4.1 or later) macOS sometimes keeps a stale permission entry for the previous version of Espanso. The Accessibility toggle still appears enabled in System Settings, but expansions stop working.
+
+To fix this, quit Espanso, then reset its permissions by running the following in Terminal:
+
+```
+tccutil reset Accessibility com.federicoterzi.espanso
+tccutil reset PostEvent com.federicoterzi.espanso
+```
+
+Restart Espanso and grant Accessibility access again when prompted. If no prompt appears, enable Espanso under **System Settings → Privacy & Security → Accessibility**.
 
 :::
