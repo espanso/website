@@ -401,12 +401,9 @@ the value of `injectedvar`. Therefore, the shell extension would evaluate the co
 echo 'hello world'
 ```
 
-Because this approach uses simple string replacements, there are times where it might
-prove limited and a more robust solution is needed.
+Because `{{variables}}` are inserted into a command string before the shell parses them, a value containing shell metacharacters (such as `;`, `|` or `` ` ``) can be executed as part of the command (command injection), and unquoted values containing spaces or wildcards could be split or expanded (word-splitting and globbing). Where input might be untrusted or unpredictable, use an external `script` with an `args:` list (which passes each value as a separate argument without involving the shell) or reference values via quoted environment variables:
 
-For this reason, both **the Shell and Script extensions _also_ pass the current scope as
-ad-hoc environment variables**. In other words, you can access variables' values inside
-those extensions by reading the proper environment variables.
+**The Shell and Script extensions pass the current scope as ad-hoc environment variables**. In other words, you can access variables' values inside those extensions by reading the proper environment variables.
 
 Let's discuss this further with an example:
 
@@ -426,18 +423,18 @@ Let's discuss this further with an example:
 
 In this case, we first evaluate the variable `myname`, assigning the value `John`.
 Then, when `myshell` is evaluated, Espanso also pass the current variables as
-environment variables. In particular, the `myname` variable is converted into
-the `ESPANSO_MYNAME` environment variable, which is being read by the shell and piped
-into the Unix `rev` command.
+environment variables. In particular, the `myname` variable is converted into the `ESPANSO_MYNAME` environment variable, which is being read by the shell and piped into the Unix `rev` command.
 
 The match output is `Reversed nhoJ`.
 
 
 :::caution A note for Windows users
 
-The previous example only works on Unix systems (Linux and macOS), because on Windows
-you don't have the `rev` command by default.
-That said, these concepts are valid on Windows as well, with a couple of gotchas:
+The previous example works on Unix systems (Linux and macOS), but Windows doesn't have the `rev` command by default.
+```yml
+          cmd: $s = "$env:ESPANSO_MYNAME"; -join $s[($s.Length - 1)..0]
+```
+is an equivalent PowerShell line.
 
 In the previous example, we called `echo $ESPANSO_FORM1_NAME`. That's because in bash-like
 shells (which are common on Unix systems), you can read an environment variable by using the `$` operator.
